@@ -2,243 +2,121 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>Poolhouse — Ivy Vo</title>
-      <link rel="icon" type="image/png" href="img/weblogo.png">
-
-
-  <link rel="stylesheet" href="projects.css">
-    <link rel="stylesheet" href="nav.css">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poolhouse Arcade — Ivy Vo</title>
+  <meta name="description" content="A personal Blender project focused on building a cinematic interior scene with neon lighting, dark atmosphere, material studies and spatial composition.">
+  <link rel="icon" type="image/png" href="img/weblogo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="project.css">
 </head>
+<body class="project-page">
 
-<body>
+  <header class="site-header is-solid">
+    <a href="index.html" class="logo">IV</a>
+    <span class="hide-sm">Creative Developer</span>
+    <nav class="nav">
+      <a href="index.html#work" class="nav-link is-active">Work</a>
+      <a href="index.html#about" class="nav-link">About</a>
+      <a href="index.html#experience" class="nav-link hide-sm">Experience</a>
+      <a href="img/cv.pdf" target="_blank" rel="noopener" class="nav-link hide-sm">Resume</a>
+    </nav>
+    <a href="index.html#contact" class="header-mail">Contact</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span class="menu-btn-label">Menu</span>
+      <span class="burger" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
 
-  <!-- NAVBAR -->
-<nav class="top-nav">
-
-  <a href="index.html" class="nav-logo">
-    IV
-  </a>
-
-  <div class="nav-column desktop-nav">
-    <a href="index.html#work">WORK</a>
-    <a href="/img/cv.png">RESUME</a>
-  </div>
-
-  <div class="nav-column desktop-nav">
-    <a href="index.html#about">ABOUT</a>
-    <a href="index.html#contact">CONTACT</a>
-  </div>
-
-  <div class="nav-column desktop-nav">
-    <a href="index.html#experience">EXPERIENCE</a>
-  </div>
-
-  <button class="menu-toggle" aria-label="Open menu">
-    MENU
-  </button>
-
-</nav>
-
-<div class="menu-overlay">
-
-  <button class="menu-close" aria-label="Close menu">
-    Close ×
-  </button>
-
-  <div class="menu-links">
-
-    <a href="index.html#about">
-      ABOUT
-      <span>01</span>
-    </a>
-
-    <a href="index.html#work">
-      WORK
-      <span>02</span>
-    </a>
-
-    <a href="index.html#experience">
-      EXPERIENCE
-      <span>03</span>
-    </a>
-
-    <a href="cv.pdf">
-      RESUME
-      <span>04</span>
-    </a>
-
-    <a href="index.html#contact">
-      CONTACT
-      <span>05</span>
-    </a>
-
-  </div>
-
-  <div class="menu-socials">
-
-    <p>Socials</p>
-
-    <div>
-      <a href="https://www.linkedin.com/public-profile/settings/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact_info%3BYmnSw0SLS3mF9ZpnHBcqWw%3D%3D" target="_blank">
-        LinkedIn
-      </a>
-
-      <a href="mailto:vohtgv@gmail.com">
-        Email
-      </a>
-
+  <!-- ============ HAMBURGER MENU (iPad + phone) ============ -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu-links" aria-label="Menu">
+      <a href="index.html#about"><span>About</span><sup>01</sup></a>
+      <a href="index.html#work"><span>Work</span><sup>02</sup></a>
+      <a href="index.html#experience"><span>Experience</span><sup>03</sup></a>
+      <a href="img/cv.pdf" target="_blank" rel="noopener"><span>Resume</span><sup>04</sup></a>
+      <a href="index.html#contact"><span>Contact</span><sup>05</sup></a>
+    </nav>
+    <div class="menu-foot">
+      <span class="menu-foot-label">Socials</span>
+      <a href="https://www.linkedin.com/in/ivy-vo-3ab95b32b" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:vohtgv@gmail.com">Email</a>
     </div>
-
   </div>
 
-</div>
-
-
-  <!-- PROJECT PAGE -->
-
-  <main class="case-page blender-theme">
-
-    <!-- LEFT SCROLLING VISUALS -->
-
-    <section class="case-media">
-
-      <div class="case-image large">
-        <img src="img/work/poolhouse.png" alt="Poolhouse Arcade Blender scene">
-      </div>
-
-      <div class="case-image">
-        <img src="img/work/poolhouse1.png" alt="Poolhouse Arcade neon lighting reference">
-      </div>
-
-      <div class="case-image">
-        <img src="img/work/poolhouse2.png" alt="Poolhouse Arcade material and composition study">
-      </div>
-
-      <div class="case-image">
-        <img src="img/work/poolhouse3.png" alt="Poolhouse Arcade final render detail">
-      </div>
-
+  <main id="top">
+    <!-- ============ PROJECT HEAD ============ -->
+    <section class="p-head">
+      <a href="index.html#work" class="p-back">← Home</a>
+      <div class="p-count">06 / 09</div>
+      <h1 class="p-title" data-speed="0.14">Poolhouse Arcade</h1>
+      <p class="p-intro" data-speed="0.06">A personal Blender project focused on building a cinematic interior scene with neon lighting, dark atmosphere, material studies and spatial composition.</p>
+      <ul class="p-meta">
+        <li><span class="p-meta-n">(01)</span>Personal 3D Project</li>
+        <li><span class="p-meta-n">(02)</span>Lighting / Materials</li>
+        <li><span class="p-meta-n">(03)</span>Blender</li>
+      </ul>
     </section>
 
-    <!-- RIGHT STICKY TEXT -->
+    <div class="p-cover"><div class="p-cover-inner">
+      <img src="img/work/poolhouse.png" alt="Poolhouse Arcade">
+    </div></div>
 
-    <aside class="case-info">
-
-      <div class="case-sticky">
-
-        <a href="index.html#work" class="back-link">
-          ← Back to work
-        </a>
-
-        <h1>
-          Poolhouse Arcade
-        </h1>
-
-        <p class="case-subtitle">
-          A personal Blender project focused on building a cinematic interior scene
-          with neon lighting, dark atmosphere, material studies and spatial composition.
-        </p>
-
-        <div class="case-tags">
-          <span>Blender</span>
-          <span>3D</span>
-          <span>Lighting</span>
+    <!-- ============ CASE ============ -->
+    <article class="p-body">
+      <section class="p-section reveal">
+        <h2 class="p-h"><span>(01)</span>Context</h2>
+        <div class="p-text">
+          <p>Poolhouse Arcade is a personal 3D project I created in Blender to practise building a complete interior scene. I wanted to explore how lighting, materials and composition can create a specific mood inside a digital space.</p>
         </div>
-
-        <div class="case-meta">
-
-          <div>
-            <span>Type</span>
-            <p>Personal 3D Project</p>
-          </div>
-
-          <div>
-            <span>Focus</span>
-            <p>Lighting / Materials</p>
-          </div>
-
-          <div>
-            <span>Tool</span>
-            <p>Blender</p>
-          </div>
-
+      </section>
+      <figure class="p-figure reveal p-figure--wide">
+        <img src="img/work/poolhouse1.png" alt="Poolhouse Arcade — Context" loading="lazy">
+      </figure>
+      <section class="p-section reveal">
+        <h2 class="p-h"><span>(02)</span>Visual Direction</h2>
+        <div class="p-text">
+          <p>The scene is inspired by dark arcade rooms, neon lighting and cinematic interior photography. The goal was to create a space that feels atmospheric, slightly mysterious and visually rich, while still being readable as a room.</p>
+          <p>A key reference for the atmosphere was a complete room scene with an arcade machine. I used this as inspiration for the lighting setup, material choices and overall composition: a dark environment with glowing light sources, reflective surfaces and a strong focal point.</p>
         </div>
-
-        <div class="case-text">
-
-          <h2>
-            Context
-          </h2>
-
-          <p>
-            Poolhouse Arcade is a personal 3D project I created in Blender to practise
-            building a complete interior scene. I wanted to explore how lighting,
-            materials and composition can create a specific mood inside a digital space.
-          </p>
-
-          <h2>
-            Visual Direction
-          </h2>
-
-          <p>
-            The scene is inspired by dark arcade rooms, neon lighting and cinematic
-            interior photography. The goal was to create a space that feels atmospheric,
-            slightly mysterious and visually rich, while still being readable as a room.
-          </p>
-
-          <p>
-            A key reference for the atmosphere was a complete room scene with an arcade
-            machine. I used this as inspiration for the lighting setup, material choices
-            and overall composition: a dark environment with glowing light sources,
-            reflective surfaces and a strong focal point.
-          </p>
-
-          <h2>
-            Process
-          </h2>
-
-          <p>
-            I experimented with the placement of the arcade machine, the poolhouse setting,
-            neon accents and camera angle. I focused on balancing the darker parts of the
-            room with coloured light, so the scene would feel cinematic instead of flat.
-          </p>
-
-          <p>
-            Material settings were also important. I explored how different surfaces react
-            to light, especially in a darker scene where reflections and glow can define the
-            mood of the space.
-          </p>
-
-          <h2>
-            Outcome
-          </h2>
-
-          <p>
-            The final render presents a complete 3D room with an arcade machine, designed
-            around atmosphere, lighting and composition. This project helped me practise
-            scene building in Blender and understand how small visual choices can change the
-            feeling of a digital environment.
-          </p>
-
+      </section>
+      <figure class="p-figure reveal p-figure--wide">
+        <img src="img/work/poolhouse2.png" alt="Poolhouse Arcade — Visual Direction" loading="lazy">
+      </figure>
+      <section class="p-section reveal">
+        <h2 class="p-h"><span>(03)</span>Process</h2>
+        <div class="p-text">
+          <p>I experimented with the placement of the arcade machine, the poolhouse setting, neon accents and camera angle. I focused on balancing the darker parts of the room with coloured light, so the scene would feel cinematic instead of flat.</p>
+          <p>Material settings were also important. I explored how different surfaces react to light, especially in a darker scene where reflections and glow can define the mood of the space.</p>
         </div>
+      </section>
+      <figure class="p-figure reveal p-figure--wide">
+        <img src="img/work/poolhouse3.png" alt="Poolhouse Arcade — Process" loading="lazy">
+      </figure>
+      <section class="p-section reveal">
+        <h2 class="p-h"><span>(04)</span>Outcome</h2>
+        <div class="p-text">
+          <p>The final render presents a complete 3D room with an arcade machine, designed around atmosphere, lighting and composition. This project helped me practise scene building in Blender and understand how small visual choices can change the feeling of a digital environment.</p>
+        </div>
+      </section>
+    </article>
 
-      </div>
-
-    </aside>
-
+    <!-- ============ NEXT ============ -->
+    <a href="freethemap.html" class="p-next">
+      <span class="section-title">Next project</span>
+      <span class="p-next-title" data-speed-x="0.08">Free The Map<span class="arrow">→</span></span>
+      <img src="img/work/freethemap.png" alt="" class="p-next-img" loading="lazy">
+    </a>
   </main>
-    <footer class="footer-title">
-      @IVYVO — 2026<br>
-      PORTFOLIO
-    </footer>
-    <script src="script.js"></script>
 
+  <footer class="site-footer">
+    <span>@IVYVO — 2026</span>
+    <span class="hide-sm">Portfolio</span>
+    <a href="https://www.linkedin.com/in/ivy-vo-3ab95b32b" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="#top" class="to-top">Back to top ↑</a>
+  </footer>
+
+  <script src="project.js"></script>
+  <script src="parallax.js"></script>
+  <script src="menu.js"></script>
 </body>
 </html>

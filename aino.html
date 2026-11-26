@@ -2,243 +2,121 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aino — Ivy Vo</title>
-
-  <link rel="icon" type="image/png" href="weblogo.png">
-
-  <link rel="stylesheet" href="nav.css">
-  <link rel="stylesheet" href="projects.css">
+  <meta name="description" content="A typography specimen website created for the Minor Visual Interface Design, exploring the origin, character and screen-based use of the typeface Aino.">
+  <link rel="icon" type="image/png" href="img/weblogo.png">
   <link rel="stylesheet" href="style.css">
-
+  <link rel="stylesheet" href="project.css">
 </head>
+<body class="project-page">
 
-<body>
-
-  <!-- NAVBAR -->
-
-  <nav class="top-nav">
-
-    <a href="index.html" class="nav-logo">
-      IV
-    </a>
-
-    <div class="nav-column desktop-nav">
-      <a href="index.html#work">WORK</a>
-      <a href="cv.pdf">RESUME</a>
-    </div>
-
-    <div class="nav-column desktop-nav">
-      <a href="index.html#about">ABOUT</a>
-      <a href="index.html#contact">CONTACT</a>
-    </div>
-
-    <div class="nav-column desktop-nav">
-      <a href="index.html#experience">EXPERIENCE</a>
-    </div>
-
-    <button class="menu-toggle" aria-label="Open menu">
-      MENU
+  <header class="site-header is-solid">
+    <a href="index.html" class="logo">IV</a>
+    <span class="hide-sm">Creative Developer</span>
+    <nav class="nav">
+      <a href="index.html#work" class="nav-link is-active">Work</a>
+      <a href="index.html#about" class="nav-link">About</a>
+      <a href="index.html#experience" class="nav-link hide-sm">Experience</a>
+      <a href="img/cv.pdf" target="_blank" rel="noopener" class="nav-link hide-sm">Resume</a>
+    </nav>
+    <a href="index.html#contact" class="header-mail">Contact</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span class="menu-btn-label">Menu</span>
+      <span class="burger" aria-hidden="true"><i></i><i></i></span>
     </button>
+  </header>
 
-  </nav>
-
-  <!-- MOBILE MENU OVERLAY -->
-
-  <div class="menu-overlay">
-
-    <button class="menu-close" aria-label="Close menu">
-      Close ×
-    </button>
-
-    <div class="menu-links">
-
-      <a href="index.html#about">
-        ABOUT
-        <span>01</span>
-      </a>
-
-      <a href="index.html#work">
-        WORK
-        <span>02</span>
-      </a>
-
-      <a href="index.html#experience">
-        EXPERIENCE
-        <span>03</span>
-      </a>
-
-      <a href="cv.pdf">
-        RESUME
-        <span>04</span>
-      </a>
-
-      <a href="index.html#contact">
-        CONTACT
-        <span>05</span>
-      </a>
-
+  <!-- ============ HAMBURGER MENU (iPad + phone) ============ -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu-links" aria-label="Menu">
+      <a href="index.html#about"><span>About</span><sup>01</sup></a>
+      <a href="index.html#work"><span>Work</span><sup>02</sup></a>
+      <a href="index.html#experience"><span>Experience</span><sup>03</sup></a>
+      <a href="img/cv.pdf" target="_blank" rel="noopener"><span>Resume</span><sup>04</sup></a>
+      <a href="index.html#contact"><span>Contact</span><sup>05</sup></a>
+    </nav>
+    <div class="menu-foot">
+      <span class="menu-foot-label">Socials</span>
+      <a href="https://www.linkedin.com/in/ivy-vo-3ab95b32b" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:vohtgv@gmail.com">Email</a>
     </div>
-
-    <div class="menu-socials">
-
-      <p>Socials</p>
-
-      <div>
-        <a href="https://www.linkedin.com/public-profile/settings/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact_info%3BYmnSw0SLS3mF9ZpnHBcqWw%3D%3D" target="_blank">
-          LinkedIn
-        </a>
-
-        <a href="mailto:vohtgv@gmail.com">
-          Email
-        </a>
-      </div>
-
-    </div>
-
   </div>
 
-  <!-- AINO CASE STUDY -->
-
-  <main class="case-page aino-theme">
-
-    <section class="case-media">
-
-      <div class="case-image large reveal-card">
-        <img src="img/work/aino-1.png" alt="Aino type specimen website">
-      </div>
-
-
-
-  <div class="case-image long reveal-card">
-    <img src="img/work/aino-2.png" alt="Aino type specimen website">
-  </div>
-      <div class="case-image reveal-card">
-        <img src="img/work/aino-3.png" alt="Aino character overview">
-      </div>
-
-      <div class="case-image reveal-card">
-        <img src="img/work/miro-aino.png" alt="Aino display type application">
-      </div>
-
-     
-
+  <main id="top">
+    <!-- ============ PROJECT HEAD ============ -->
+    <section class="p-head">
+      <a href="index.html#work" class="p-back">← Home</a>
+      <div class="p-count">08 / 09</div>
+      <h1 class="p-title" data-speed="0.14">Aino</h1>
+      <p class="p-intro" data-speed="0.06">A typography specimen website created for the Minor Visual Interface Design, exploring the origin, character and screen-based use of the typeface Aino.</p>
+      <ul class="p-meta">
+        <li><span class="p-meta-n">(01)</span>Minor Visual Interface Design</li>
+        <li><span class="p-meta-n">(02)</span>Typography</li>
+        <li><span class="p-meta-n">(03)</span>Interactive Type Specimen</li>
+      </ul>
     </section>
 
-    <aside class="case-info">
+    <div class="p-cover"><div class="p-cover-inner">
+      <img src="img/work/aino-1.png" alt="Aino">
+    </div></div>
 
-      <div class="case-sticky">
-
-        <a href="index.html#work" class="back-link">
-          ← Back to work
-        </a>
-
-        <h1>
-          Aino
-        </h1>
-
-        <p class="case-subtitle">
-          A typography specimen website created for the Minor Visual Interface Design,
-          exploring the origin, character and screen-based use of the typeface Aino.
-        </p>
-
-        <div class="case-tags">
-          <span>Typography</span>
-          <span>Visual Interface Design</span>
-          <span>Figma</span>
-          <span>Type Specimen</span>
+    <!-- ============ CASE ============ -->
+    <article class="p-body">
+      <section class="p-section reveal">
+        <h2 class="p-h"><span>(01)</span>Context</h2>
+        <div class="p-text">
+          <p>For the typography course within the Minor Visual Interface Design, I designed a type specimen website Figma. The goal was to present a chosen typeface in a way that felt visually fitting, engaging and clearly connected to its origin and character.</p>
         </div>
-
-        <div class="case-meta">
-
-          <div>
-            <span>Context</span>
-            <p>Minor Visual Interface Design</p>
-          </div>
-
-          <div>
-            <span>Course</span>
-            <p>Typography</p>
-          </div>
-
-          <div>
-            <span>Output</span>
-            <p>Interactive Type Specimen</p>
-          </div>
-
+      </section>
+      <figure class="p-figure reveal p-figure--wide">
+        <img src="img/work/aino-2.png" alt="Aino — Context" loading="lazy">
+      </figure>
+      <section class="p-section reveal">
+        <h2 class="p-h"><span>(02)</span>Research</h2>
+        <div class="p-text">
+          <p>The project started with research into the original letterforms, not only the digital font. I looked into where and when the letters originated, what their original purpose was, who designed them and what makes the typeface visually distinctive.</p>
+          <p>I chose Aino because its letterforms immediately felt expressive and specific. The typeface has a strong visual personality, which gave me a lot of room to explore tone, rhythm, layout and typographic details on screen.</p>
         </div>
-
-        <div class="case-text">
-
-          <h2>
-            Context
-          </h2>
-
-          <p>
-            For the typography course within the Minor Visual Interface Design, I designed
-            a type specimen website Figma. The goal was to present a chosen
-            typeface in a way that felt visually fitting, engaging and clearly connected
-            to its origin and character.
-          </p>
-
-          <h2>
-            Research
-          </h2>
-
-          <p>
-            The project started with research into the original letterforms, not only the
-            digital font. I looked into where and when the letters originated, what their
-            original purpose was, who designed them and what makes the typeface visually
-            distinctive.
-          </p>
-
-          <p>
-            I chose Aino because its letterforms immediately felt expressive and specific.
-            The typeface has a strong visual personality, which gave me a lot of room to
-            explore tone, rhythm, layout and typographic details on screen.
-          </p>
-
-          <h2>
-            Design Challenge
-          </h2>
-
-          <p>
-            The challenge was to create a screen-based presentation that goes beyond a
-            standard font showcase. The focus had to stay on the letters, while the visual
-            direction, colour, layout and interaction needed to strengthen the character of
-            the typeface.
-          </p>
-
-          <h2>
-            Outcome
-          </h2>
-
-          <p>
-            The final result is an interactive type specimen website that presents Aino
-            through four key parts: visual impressions of the typeface, display typography,
-            body text application and a clear overview of important characters such as
-            uppercase, lowercase, numbers and punctuation.
-          </p>
-
-          <p>
-            Through this project, I explored how typography is influenced by its context,
-            and how type can shape the atmosphere and meaning of a digital interface.
-          </p>
-
+      </section>
+      <figure class="p-figure reveal p-figure--wide">
+        <img src="img/work/aino-3.png" alt="Aino — Research" loading="lazy">
+      </figure>
+      <section class="p-section reveal">
+        <h2 class="p-h"><span>(03)</span>Design Challenge</h2>
+        <div class="p-text">
+          <p>The challenge was to create a screen-based presentation that goes beyond a standard font showcase. The focus had to stay on the letters, while the visual direction, colour, layout and interaction needed to strengthen the character of the typeface.</p>
         </div>
+      </section>
+      <figure class="p-figure reveal p-figure--wide">
+        <img src="img/work/miro-aino.png" alt="Aino — Design Challenge" loading="lazy">
+      </figure>
+      <section class="p-section reveal">
+        <h2 class="p-h"><span>(04)</span>Outcome</h2>
+        <div class="p-text">
+          <p>The final result is an interactive type specimen website that presents Aino through four key parts: visual impressions of the typeface, display typography, body text application and a clear overview of important characters such as uppercase, lowercase, numbers and punctuation.</p>
+          <p>Through this project, I explored how typography is influenced by its context, and how type can shape the atmosphere and meaning of a digital interface.</p>
+        </div>
+      </section>
+    </article>
 
-      </div>
-
-    </aside>
-
+    <!-- ============ NEXT ============ -->
+    <a href="vormgeving-2.html" class="p-next">
+      <span class="section-title">Next project</span>
+      <span class="p-next-title" data-speed-x="0.08">Public City Jazz<span class="arrow">→</span></span>
+      <img src="img/vormgeving/dekstop.png" alt="" class="p-next-img" loading="lazy">
+    </a>
   </main>
 
-  <script src="script.js"></script>
+  <footer class="site-footer">
+    <span>@IVYVO — 2026</span>
+    <span class="hide-sm">Portfolio</span>
+    <a href="https://www.linkedin.com/in/ivy-vo-3ab95b32b" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="#top" class="to-top">Back to top ↑</a>
+  </footer>
 
+  <script src="project.js"></script>
+  <script src="parallax.js"></script>
+  <script src="menu.js"></script>
 </body>
 </html>

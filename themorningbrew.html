@@ -2,246 +2,121 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Morning Brew — Ivy Vo</title>
-      <link rel="icon" type="image/png" href="img/weblogo.png">
-
-
-  <link rel="stylesheet" href="nav.css">
-   <link rel="stylesheet" href="projects.css">
+  <meta name="description" content="A visual interface design project where I created a coffee landing page and dashboard based on a chosen persona, with a strong focus on colour, composition and interface atmosphere.">
+  <link rel="icon" type="image/png" href="img/weblogo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="project.css">
 </head>
+<body class="project-page">
 
+  <header class="site-header is-solid">
+    <a href="index.html" class="logo">IV</a>
+    <span class="hide-sm">Creative Developer</span>
+    <nav class="nav">
+      <a href="index.html#work" class="nav-link is-active">Work</a>
+      <a href="index.html#about" class="nav-link">About</a>
+      <a href="index.html#experience" class="nav-link hide-sm">Experience</a>
+      <a href="img/cv.pdf" target="_blank" rel="noopener" class="nav-link hide-sm">Resume</a>
+    </nav>
+    <a href="index.html#contact" class="header-mail">Contact</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span class="menu-btn-label">Menu</span>
+      <span class="burger" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
 
-<body>
-
-<!-- nav bar -->
- <nav class="top-nav">
-
-  <a href="index.html" class="nav-logo">
-    IV
-  </a>
-
-  <div class="nav-column desktop-nav">
-    <a href="index.html#work">WORK</a>
-    <a href="/img/cv.png">RESUME</a>
-  </div>
-
-  <div class="nav-column desktop-nav">
-    <a href="index.html#about">ABOUT</a>
-    <a href="index.html#contact">CONTACT</a>
-  </div>
-
-  <div class="nav-column desktop-nav">
-    <a href="index.html#experience">EXPERIENCE</a>
-  </div>
-
-  <button class="menu-toggle" aria-label="Open menu">
-    MENU
-  </button>
-
-</nav>
-
-<div class="menu-overlay">
-
-  <button class="menu-close" aria-label="Close menu">
-    Close ×
-  </button>
-
-  <div class="menu-links">
-
-    <a href="index.html#about">
-      ABOUT
-      <span>01</span>
-    </a>
-
-    <a href="index.html#work">
-      WORK
-      <span>02</span>
-    </a>
-
-    <a href="index.html#experience">
-      EXPERIENCE
-      <span>03</span>
-    </a>
-
-    <a href="cv.pdf">
-      RESUME
-      <span>04</span>
-    </a>
-
-    <a href="index.html#contact">
-      CONTACT
-      <span>05</span>
-    </a>
-
-  </div>
-
-  <div class="menu-socials">
-
-    <p>Socials</p>
-
-    <div>
-      <a href="https://www.linkedin.com/public-profile/settings/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact_info%3BYmnSw0SLS3mF9ZpnHBcqWw%3D%3D" target="_blank">
-        LinkedIn
-      </a>
-
-      <a href="mailto:vohtgv@gmail.com">
-        Email
-      </a>
-
+  <!-- ============ HAMBURGER MENU (iPad + phone) ============ -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu-links" aria-label="Menu">
+      <a href="index.html#about"><span>About</span><sup>01</sup></a>
+      <a href="index.html#work"><span>Work</span><sup>02</sup></a>
+      <a href="index.html#experience"><span>Experience</span><sup>03</sup></a>
+      <a href="img/cv.pdf" target="_blank" rel="noopener"><span>Resume</span><sup>04</sup></a>
+      <a href="index.html#contact"><span>Contact</span><sup>05</sup></a>
+    </nav>
+    <div class="menu-foot">
+      <span class="menu-foot-label">Socials</span>
+      <a href="https://www.linkedin.com/in/ivy-vo-3ab95b32b" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:vohtgv@gmail.com">Email</a>
     </div>
-
   </div>
 
-</div>
-
-  <!-- PROJECT PAGE -->
-
-  <main class="case-page">
-
-    <!-- LEFT SCROLLING VISUALS -->
-
-    <section class="case-media">
-
-      <div class="case-image large">
-        <img src="img/work/themorningbrew.png" alt="The Morning Brew final landing page">
-      </div>
-
-      <div class="case-image">
-        <img src="img/work/themorningbrew-dashboard.png" alt="The Morning Brew dashboard design">
-      </div>
-
-      <div class="case-image">
-        <img src="img/work/themorningbrewproces.png" alt="The Morning Brew moodboard and visual research">
-      </div>
-
-      <div class="case-image">
-        <img src="img/work/themorningbrew-landing.png" alt="The Morning Brew landing page">
-      </div>
-
+  <main id="top">
+    <!-- ============ PROJECT HEAD ============ -->
+    <section class="p-head">
+      <a href="index.html#work" class="p-back">← Home</a>
+      <div class="p-count">04 / 09</div>
+      <h1 class="p-title" data-speed="0.14">The Morning Brew</h1>
+      <p class="p-intro" data-speed="0.06">A visual interface design project where I created a coffee landing page and dashboard based on a chosen persona, with a strong focus on colour, composition and interface atmosphere.</p>
+      <ul class="p-meta">
+        <li><span class="p-meta-n">(01)</span>Minor Visual Interface Design</li>
+        <li><span class="p-meta-n">(02)</span>Visual Design / UI / Dashboard</li>
+        <li><span class="p-meta-n">(03)</span>Julian, Expert Barista</li>
+      </ul>
     </section>
 
-    <!-- RIGHT STICKY TEXT -->
+    <div class="p-cover"><div class="p-cover-inner">
+      <img src="img/work/themorningbrew.png" alt="The Morning Brew">
+    </div></div>
 
-    <aside class="case-info">
-
-      <div class="case-sticky">
-
-        <a href="index.html#work" class="back-link">
-          ← Back to work
-        </a>
-
-        <h1>
-          The Morning Brew
-        </h1>
-
-        <p class="case-subtitle">
-          A visual interface design project where I created a coffee landing page
-          and dashboard based on a chosen persona, with a strong focus on colour,
-          composition and interface atmosphere.
-        </p>
-
-        <div class="case-tags">
-          <span>Visual Interface Design</span>
-          <span>UI Design</span>
-          <span>Dashboard</span>
-          <span>Colour & Composition</span>
+    <!-- ============ CASE ============ -->
+    <article class="p-body">
+      <section class="p-section reveal">
+        <h2 class="p-h"><span>(01)</span>Context</h2>
+        <div class="p-text">
+          <p>For this project, the assignment was to choose a coffee-related persona and design both a landing page and a dashboard based on that user. The project was part of the Minor Visual Interface Design and was mainly assessed on colour, composition and visual interface choices.</p>
         </div>
-
-        <div class="case-meta">
-
-          <div>
-            <span>Context</span>
-            <p>Minor Visual Interface Design</p>
-          </div>
-
-          <div>
-            <span>Role</span>
-            <p>Visual Design / UI / Dashboard</p>
-          </div>
-
-          <div>
-            <span>Persona</span>
-            <p>Julian, Expert Barista</p>
-          </div>
-
+      </section>
+      <figure class="p-figure reveal p-figure--wide">
+        <img src="img/work/themorningbrew-dashboard.png" alt="The Morning Brew — Context" loading="lazy">
+      </figure>
+      <section class="p-section reveal">
+        <h2 class="p-h"><span>(02)</span>Persona</h2>
+        <div class="p-text">
+          <p>I chose Julian, a 34-year-old expert barista. He owns an expensive coffee machine at home, weighs his coffee very precisely and searches for specific single origin beans. He wants to understand technical details such as roast date, origin, processing and altitude.</p>
+          <p>Julian is not looking for a simple coffee experience. He wants depth, data and precision, so the interface needed to feel more technical, detailed and informative.</p>
         </div>
-
-        <div class="case-text">
-
-          <h2>
-            Context
-          </h2>
-
-          <p>
-            For this project, the assignment was to choose a coffee-related persona
-            and design both a landing page and a dashboard based on that user.
-            The project was part of the Minor Visual Interface Design and was mainly
-            assessed on colour, composition and visual interface choices.
-          </p>
-
-          <h2>
-            Persona
-          </h2>
-
-          <p>
-            I chose Julian, a 34-year-old expert barista. He owns an expensive coffee
-            machine at home, weighs his coffee very precisely and searches for specific
-            single origin beans. He wants to understand technical details such as roast date,
-            origin, processing and altitude.
-          </p>
-
-          <p>
-            Julian is not looking for a simple coffee experience. He wants depth, data
-            and precision, so the interface needed to feel more technical, detailed and
-            informative.
-          </p>
-
-          <h2>
-            Design Direction
-          </h2>
-
-          <p>
-            The visual direction is minimal, factual and technical. I focused on high contrast,
-            structured layouts, clean lines and data visualisation elements. The colour palette
-            combines deep coffee tones with cherry red, caramel, butter, sky blue and olive
-            accents to create a refined coffee identity.
-          </p>
-
-          <h2>
-            Final Outcome
-          </h2>
-
-          <p>
-            I designed a coffee landing page and dashboard for The Morning Brew.
-            The landing page introduces the brand and product in a strong visual way,
-            while the dashboard gives Julian detailed information about flavour profiles,
-            bean origin and brewing-related data.
-          </p>
-
-          <p>
-            The dashboard was designed to support a more advanced coffee user: someone who
-            wants to compare beans, understand complex taste profiles and adjust their brewing
-            method based on detailed information.
-          </p>
-
+      </section>
+      <figure class="p-figure reveal p-figure--wide">
+        <img src="img/work/themorningbrewproces.png" alt="The Morning Brew — Persona" loading="lazy">
+      </figure>
+      <section class="p-section reveal">
+        <h2 class="p-h"><span>(03)</span>Design Direction</h2>
+        <div class="p-text">
+          <p>The visual direction is minimal, factual and technical. I focused on high contrast, structured layouts, clean lines and data visualisation elements. The colour palette combines deep coffee tones with cherry red, caramel, butter, sky blue and olive accents to create a refined coffee identity.</p>
         </div>
+      </section>
+      <figure class="p-figure reveal p-figure--wide">
+        <img src="img/work/themorningbrew-landing.png" alt="The Morning Brew — Design Direction" loading="lazy">
+      </figure>
+      <section class="p-section reveal">
+        <h2 class="p-h"><span>(04)</span>Final Outcome</h2>
+        <div class="p-text">
+          <p>I designed a coffee landing page and dashboard for The Morning Brew. The landing page introduces the brand and product in a strong visual way, while the dashboard gives Julian detailed information about flavour profiles, bean origin and brewing-related data.</p>
+          <p>The dashboard was designed to support a more advanced coffee user: someone who wants to compare beans, understand complex taste profiles and adjust their brewing method based on detailed information.</p>
+        </div>
+      </section>
+    </article>
 
-      </div>
-
-    </aside>
-
+    <!-- ============ NEXT ============ -->
+    <a href="parasite.html" class="p-next">
+      <span class="section-title">Next project</span>
+      <span class="p-next-title" data-speed-x="0.08">Living Above, Surviving Below<span class="arrow">→</span></span>
+      <img src="img/work/parasite-project.jpeg" alt="" class="p-next-img" loading="lazy">
+    </a>
   </main>
-    <footer class="footer-title">
-      @IVYVO — 2026<br>
-      PORTFOLIO
-    </footer>
-    <script src="script.js"></script>
 
+  <footer class="site-footer">
+    <span>@IVYVO — 2026</span>
+    <span class="hide-sm">Portfolio</span>
+    <a href="https://www.linkedin.com/in/ivy-vo-3ab95b32b" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="#top" class="to-top">Back to top ↑</a>
+  </footer>
+
+  <script src="project.js"></script>
+  <script src="parallax.js"></script>
+  <script src="menu.js"></script>
 </body>
 </html>

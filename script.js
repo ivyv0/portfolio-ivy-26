@@ -1,173 +1,459 @@
-/* =========================
-   MENU OVERLAY
-========================= */
+/* =========================================================
+   Ivy Vo — Portfolio
+   Plain JavaScript, no frameworks, no build step.
+   ========================================================= */
 
-const menuToggle = document.querySelector(".menu-toggle");
-const menuClose = document.querySelector(".menu-close");
-const menuOverlay = document.querySelector(".menu-overlay");
-const menuLinks = document.querySelectorAll(".menu-overlay a");
+/* ---------------------------------------------------------
+   1. YOUR PROJECTS
+   Same images and pages as the original ivyvo.nl.
+   Edit this list to change the work section AND the
+   motion reel.
+   If an image can't be found, a coloured card with the
+   title is shown instead, so nothing ever looks broken.
+   --------------------------------------------------------- */
+const PROJECTS = [
+  {
+    title: "Waar Stem Jij Voor?",
+    tags: "Provincie Utrecht, Everybody Likes Penguins, UX Wireframe",
+    url: "provincie-utrecht.html",
+    image: "img/provincie/thumb.jpg",
+    tint: "#EC0000", ink: "#fff"
+  },
+  {
+    title: "Schneider Electric",
+    tags: "Everybody Likes Penguins, Motion, Social",
+    url: "schneider-electric.html",
+    image: "img/schneider/thumb.jpg",
+    tint: "#0B2A21", ink: "#5BF65A"
+  },
+  {
+    title: "Holy Moly",
+    tags: "Case Page, Web Design, UI",
+    url: "holy-moly.html",
+    image: "img/holymoly/thumb.jpg",
+    tint: "#2851EB", ink: "#E1F66B"
+  },
+  {
+    title: "The Morning Brew",
+    tags: "Visual Interface, Dashboard UI",
+    url: "themorningbrew.html",
+    image: "img/work/themorningbrew.png",
+    tint: "#F6F3EC", ink: "#000"
+  },
+  {
+    title: "Living Above, Surviving Below",
+    tags: "Visual Storytelling, Typography",
+    url: "parasite.html",
+    image: "img/work/parasite-project.jpeg",
+    tint: "#000", ink: "#F6F3EC"
+  },
+  {
+    title: "Poolhouse Arcade",
+    tags: "Blender, 3D, Lighting",
+    url: "poolhouse.html",
+    image: "img/work/poolhouse2.png",
+    tint: "#2B3EF7", ink: "#fff"
+  },
+  {
+    title: "Free The Map",
+    tags: "Creative Dev, Motion, Visuals",
+    url: "freethemap.html",
+    image: "img/work/freethemap.png",
+    tint: "#FF3100", ink: "#000"
+  },
+  {
+    title: "Aino",
+    tags: "Typography, Visual Interface, Figma",
+    url: "aino.html",
+    image: "img/work/aino.png",
+    tint: "#C4001C", ink: "#F6F3EC"
+  },
+  {
+    title: "Public City Jazz",
+    tags: "Visual Design, Responsive Design System",
+    url: "vormgeving-2.html",
+    image: "img/vormgeving/vormgeving2.png",
+    tint: "#A7A7A7", ink: "#000"
+  }
+];
 
-if(menuToggle && menuClose && menuOverlay){
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  menuToggle.addEventListener("click", () => {
-    menuOverlay.classList.add("is-open");
-    document.body.style.overflow = "hidden";
-  });
-
-  menuClose.addEventListener("click", () => {
-    menuOverlay.classList.remove("is-open");
-    document.body.style.overflow = "";
-  });
-
-  menuLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      menuOverlay.classList.remove("is-open");
-      document.body.style.overflow = "";
-    });
-  });
-
+/* ---------------------------------------------------------
+   2. HELPERS
+   --------------------------------------------------------- */
+function makeMedia(p, i) {
+  const wrap = document.createElement("div");
+  wrap.className = "media";
+  wrap.style.setProperty("--tint", p.tint || "#ddd");
+  wrap.style.setProperty("--ink", p.ink || "#111");
+  wrap.innerHTML = `
+    <img src="${p.image}" alt="${p.title}" loading="lazy" draggable="false">
+    <div class="fallback">
+      <span class="fallback-meta">${String(i + 1).padStart(2, "0")} — IV</span>
+      <span class="fallback-title">${p.title}</span>
+      <span class="fallback-meta">${p.tags}</span>
+    </div>`;
+  const img = wrap.querySelector("img");
+  img.addEventListener("error", () => wrap.classList.add("no-img"));
+  return wrap;
 }
 
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOutExpo = t => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+const easeInOutCubic = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const easeInExpo = t => (t === 0 ? 0 : Math.pow(2, 10 * t - 10));
 
-/* =========================
-   PAGE LOADER
-========================= */
+/* ---------------------------------------------------------
+   3. WORK SECTION — Grid / List / Feed / Full
+   --------------------------------------------------------- */
+const worksEl = document.getElementById("works");
+const preview = document.getElementById("hoverPreview");
+document.getElementById("workCount").textContent =
+  `(${String(PROJECTS.length).padStart(2, "0")})`;
 
-const pageLoader = document.getElementById("pageLoader");
+function renderWorks() {
+  worksEl.innerHTML = "";
+  PROJECTS.forEach((p, i) => {
+    const a = document.createElement("a");
+    a.href = p.url;
+    a.className = "work-item reveal";
+    a.dataset.index = i;
+    a.appendChild(makeMedia(p, i));
+    const info = document.createElement("div");
+    info.className = "work-info";
+    info.innerHTML = `
+      <span class="work-num">${String(i + 1).padStart(2, "0")}</span>
+      <span class="work-name">${p.title}</span>
+      <span class="work-tags">${p.tags}</span>`;
+    a.appendChild(info);
+    worksEl.appendChild(a);
+  });
+  observeReveals();
+}
 
-window.addEventListener("load", () => {
-  if(pageLoader){
+let currentView = "grid";
+document.querySelectorAll(".view-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const view = btn.dataset.view;
+    if (view === currentView) return;
+    document.querySelectorAll(".view-btn").forEach(b => b.classList.toggle("is-active", b === btn));
+    worksEl.classList.add("is-switching");
     setTimeout(() => {
-      pageLoader.classList.add("is-hidden");
-    }, 600);
-  }
+      worksEl.className = `works view-${view} is-switching`;
+      currentView = view;
+      worksEl.querySelectorAll(".reveal").forEach(el => el.classList.add("is-in"));
+      requestAnimationFrame(() => worksEl.classList.remove("is-switching"));
+    }, 300);
+  });
 });
 
-/* extra safety: loader gaat sowieso weg */
-setTimeout(() => {
-  if(pageLoader){
-    pageLoader.classList.add("is-hidden");
+/* floating image preview while hovering rows in List view */
+let px = 0, py = 0, tx = 0, ty = 0, previewLoop = null;
+worksEl.addEventListener("mousemove", e => {
+  tx = e.clientX; ty = e.clientY;
+  if (currentView !== "list") return;
+  const item = e.target.closest(".work-item");
+  if (!item) { preview.classList.remove("is-on"); return; }
+  if (preview.dataset.index !== item.dataset.index) {
+    preview.dataset.index = item.dataset.index;
+    preview.innerHTML = "";
+    const i = +item.dataset.index;
+    preview.appendChild(makeMedia(PROJECTS[i], i));
   }
-}, 3000);
+  preview.classList.add("is-on");
+  if (!previewLoop) {
+    px = tx; py = ty;
+    const tick = () => {
+      px = lerp(px, tx, .18); py = lerp(py, ty, .18);
+      preview.style.left = px + "px";
+      preview.style.top = py + "px";
+      previewLoop = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+});
+worksEl.addEventListener("mouseleave", () => {
+  preview.classList.remove("is-on");
+  cancelAnimationFrame(previewLoop); previewLoop = null;
+});
 
+/* ---------------------------------------------------------
+   4. SCROLL REVEAL + HEADER + ACTIVE NAV
+   --------------------------------------------------------- */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("is-in"); revealObs.unobserve(en.target); }
+  });
+}, { threshold: .12 });
 
-/* =========================
-   LANDING VIDEO AUTOPLAY / FALLBACK
-========================= */
+function observeReveals() {
+  document.querySelectorAll(".reveal:not(.is-in)").forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 70}ms`;
+    revealObs.observe(el);
+  });
+}
 
-const heroVideo = document.getElementById("landingVideo");
-const heroVideoFallback = document.getElementById("landingVideoFallback");
+const header = document.querySelector(".site-header");
+const reel = document.getElementById("reel");
+window.addEventListener("scroll", () => {
+  header.classList.toggle("is-solid", window.scrollY > reel.offsetHeight - 60);
+}, { passive: true });
 
-if(heroVideo){
+const navLinks = document.querySelectorAll(".nav-link[data-section]");
+const sectionObs = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const id = en.target.id;
+    navLinks.forEach(l => l.classList.toggle("is-active", l.dataset.section === id));
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+["work", "about", "experience", "contact"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) sectionObs.observe(el);
+});
 
-  heroVideo.muted = true;
-  heroVideo.playsInline = true;
+document.querySelector(".to-top").addEventListener("click", e => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+});
 
-  const showVideoFallback = () => {
-    heroVideo.classList.add("video-failed");
+/* ---------------------------------------------------------
+   5. LANDING REEL
+   "Design in Motion" slides in, a ribbon of project cards
+   sweeps through 3D space, then it ends on IVY  VO.
+   Plays once per visit.
+   --------------------------------------------------------- */
+const stage = document.getElementById("stage");
+const lineA = document.querySelector(".reel-line--a");
+const lineB = document.querySelector(".reel-line--b");
 
-    if(heroVideoFallback){
-      heroVideoFallback.classList.add("is-visible");
-    }
+const RIBBON_COUNT = 14;   // cards in the ribbon
+const SPACING = 0.074;     // gap between ribbon cards (0–1 of the path)
+const NAME_AT = 3.3;       // second at which IVY VO appears
+const END = 4.6;           // animation finished
+const FLOAT_AT = 3.7;      // floating project images appear
+
+const ribbon = [];
+for (let i = 0; i < RIBBON_COUNT; i++) {
+  const p = PROJECTS[i % PROJECTS.length];
+  const card = document.createElement("div");
+  card.className = "r-card";
+  const m = makeMedia(p, i % PROJECTS.length);
+  m.querySelector("img").loading = "eager";
+  card.appendChild(m);
+  stage.appendChild(card);
+  ribbon.push(card);
+}
+
+let W = 0, H = 0, cw = 0, ch = 0;
+function measure() {
+  W = reel.clientWidth; H = reel.clientHeight;
+  cw = W < 700 ? W * .46 : Math.min(W * .22, 380);
+  ch = cw * .7;
+  ribbon.forEach(c => {
+    c.style.width = cw + "px";
+    c.style.height = ch + "px";
+    c.style.marginLeft = -cw / 2 + "px";
+    c.style.marginTop = -ch / 2 + "px";
+    c.firstChild.style.height = "100%";
+  });
+}
+
+/* the path: in from bottom-left, swings towards the camera,
+   out to the top-right */
+function path(u) {
+  return {
+    x: W * (-0.78 + 1.6 * u),
+    y: H * (0.42 - 0.95 * u) + H * 0.10 * Math.sin(Math.PI * u),
+    z: 380 * Math.sin(Math.PI * clamp(u * 1.15)) - 420 * u
   };
+}
 
-  const tryPlayLandingVideo = async () => {
-    try{
-      await heroVideo.play();
-    }catch(error){
-      showVideoFallback();
-    }
+function render(t) {
+  const inT = easeOutExpo(seg(t, 0, 1.3));
+  const outT = easeInExpo(seg(t, 2.5, 3.4));
+  lineA.style.transform = `translateX(${lerp(-110, 0, inT) + outT * 110}vw)`;
+  lineB.style.transform = `translateX(${lerp(110, 0, inT) - outT * 110}vw)`;
+
+  const head = lerp(-0.05, 1 + RIBBON_COUNT * SPACING, easeInOutCubic(seg(t, 0.4, 4.5)));
+  ribbon.forEach((card, i) => {
+    const u = head - i * SPACING;
+    if (u < -0.02 || u > 1.02) { card.style.opacity = 0; return; }
+    const a = path(u), b = path(u + 0.01);
+    const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+    const ry = -Math.atan2(dz, dx) * 180 / Math.PI;
+    const rz = Math.atan2(dy, Math.hypot(dx, dz)) * 180 / Math.PI;
+    const fade = Math.min(seg(u, -0.02, 0.06), 1 - seg(u, 0.94, 1.02));
+    card.style.opacity = fade.toFixed(3);
+    card.style.transform =
+      `translate3d(${a.x}px, ${a.y}px, ${a.z}px) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+  });
+
+  reel.classList.toggle("is-named", t >= NAME_AT);
+  if (t >= FLOAT_AT && !reel.classList.contains("is-floating")) showFloat();
+}
+
+function finish() {
+  render(END + 1);
+  stage.remove();
+  document.querySelector(".reel-title").remove();
+}
+
+/* keep the centre text between IVY and VO; if the letters are
+   too wide (e.g. no Helvetica installed) move it above them */
+const centerText = document.querySelector(".center-text");
+const ivy = document.querySelector(".hn-left > span");
+const vo = document.querySelector(".hn-right > span");
+function fitCenter() {
+  reel.classList.remove("text-above");
+  const gap = vo.getBoundingClientRect().left - ivy.getBoundingClientRect().right;
+  if (centerText.offsetWidth + 40 > gap) reel.classList.add("text-above");
+}
+
+measure();
+fitCenter();
+document.fonts && document.fonts.ready.then(fitCenter);
+window.addEventListener("resize", () => { measure(); fitCenter(); });
+
+if (reduceMotion) {
+  setTimeout(finish, 0);   // run after the floating tiles below are set up
+} else {
+  let start = null;
+  const frame = now => {
+    if (start === null) start = now;
+    const t = (now - start) / 1000;
+    render(t);
+    if (t < END + .2) requestAnimationFrame(frame);
+    else finish();
   };
-
-  window.addEventListener("load", () => {
-    tryPlayLandingVideo();
-
-    setTimeout(() => {
-      if(heroVideo.paused || heroVideo.readyState < 2){
-        tryPlayLandingVideo();
-      }
-    }, 800);
-
-    setTimeout(() => {
-      if(heroVideo.paused || heroVideo.readyState < 2){
-        showVideoFallback();
-      }
-    }, 2200);
-  });
-
-  document.addEventListener(
-    "touchstart",
-    () => {
-      if(heroVideo.paused){
-        tryPlayLandingVideo();
-      }
-    },
-    { once:true }
-  );
-
-  document.addEventListener(
-    "click",
-    () => {
-      if(heroVideo.paused){
-        tryPlayLandingVideo();
-      }
-    },
-    { once:true }
-  );
-
-  heroVideo.addEventListener("error", showVideoFallback);
-
+  // give the thumbnails a moment to load before the ribbon starts
+  setTimeout(() => requestAnimationFrame(frame), 250);
 }
 
+/* ---------------------------------------------------------
+   5b. FLOATING PROJECTS (after the ribbon)
+   Project images scattered around IVY VO, like Telescope.
+   They drift a little, follow the mouse by depth and move at
+   different speeds on scroll. Click one to open the project.
+   --------------------------------------------------------- */
+/* floating images: [project, image, x %, y %, width vw, depth 0–1] */
+const FLOAT_TILES = [
+  [3, "img/work/themorningbrew.png",            3, 17, 8.5, .55],
+  [5, "img/work/poolhouse1.png",               15, 40, 6,   .9 ],
+  [4, "img/work/parasite-project.jpeg",        22, 11, 9,   .4 ],
+  [7, "img/work/aino-2.png",                   36, 21, 6.5, .75],
+  [6, "img/work/freethemap.png",               50,  9, 5.5, .3 ],
+  [8, "img/vormgeving/dekstop.png",            60, 25, 8,   .85],
+  [4, "img/parasite/parasite-3.png",           74, 12, 7,   .5 ],
+  [0, "img/provincie/thumb.jpg",               86, 30, 9,   .65],
+  [5, "img/work/poolhouse2.png",               91,  8, 5,   .3 ],
+  [7, "img/work/aino.png",                      6, 47, 5,   .7 ],
+  [1, "img/schneider/slide-1.jpg",                81, 50, 6,   .95],
+  [2, "img/holymoly/thumb.jpg",               44, 33, 4.5, .5 ]
+];
+/* phones: fewer, bigger */
+const FLOAT_TILES_MOBILE = [
+  [3, "img/work/themorningbrew.png",      4, 14, 26, .5],
+  [4, "img/work/parasite-project.jpeg",  62, 11, 30, .4],
+  [5, "img/work/poolhouse1.png",         34, 30, 22, .9],
+  [6, "img/work/freethemap.png",         72, 36, 22, .7],
+  [7, "img/work/aino-2.png",              6, 42, 20, .8],
+  [2, "img/holymoly/thumb.jpg",         40, 50, 18, .6],
+  [1, "img/schneider/thumb.jpg",        10, 24, 16, .45],
+  [0, "img/provincie/thumb.jpg",         68, 22, 16, .55]
+];
 
+const floatLayer = document.createElement("div");
+floatLayer.className = "float-layer";
+reel.insertBefore(floatLayer, document.querySelector(".hero-name"));
 
-/* =========================
-   SCROLL REVEAL
-========================= */
+let floatTiles = [];
+function buildFloat() {
+  floatLayer.innerHTML = "";
+  const list = window.innerWidth < 700 ? FLOAT_TILES_MOBILE : FLOAT_TILES;
+  floatTiles = list.map(([pi, img, x, y, w, d], i) => {
+    const p = PROJECTS[pi];
+    const a = document.createElement("a");
+    a.className = "float-tile";
+    a.href = p.url;
+    a.style.left = x + "%";
+    a.style.top = y + "%";
+    a.style.width = w + "vw";
+    a.style.zIndex = Math.round(d * 10);
+    a.style.setProperty("--delay", (i * 0.06).toFixed(2) + "s");
+    const media = makeMedia({ ...p, image: img }, pi);
+    media.querySelector("img").loading = "eager";
+    a.appendChild(media);
+    const label = document.createElement("span");
+    label.className = "float-label";
+    label.textContent = p.title;
+    a.appendChild(label);
+    floatLayer.appendChild(a);
+    return { el: a, d, seed: i * 1.7 };
+  });
+}
+buildFloat();
 
-const revealElements = document.querySelectorAll(".reveal-section, .reveal-card");
+let mouseX = 0, mouseY = 0, curX = 0, curY = 0, floatOn = false;
+window.addEventListener("mousemove", e => {
+  mouseX = e.clientX / window.innerWidth - .5;
+  mouseY = e.clientY / window.innerHeight - .5;
+}, { passive: true });
 
-if(revealElements.length > 0){
-
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if(entry.isIntersecting){
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold:0.12,
-      rootMargin:"0px 0px -8% 0px"
+function floatFrame(now) {
+  if (floatOn) {
+    curX = lerp(curX, mouseX, .06);
+    curY = lerp(curY, mouseY, .06);
+    const sp = Math.min(1, window.scrollY / reel.offsetHeight);
+    const t = now / 1000;
+    for (const tile of floatTiles) {
+      const fx = Math.sin(t * .5 + tile.seed) * 6 * tile.d;
+      const fy = Math.cos(t * .4 + tile.seed) * 8 * tile.d;
+      const x = -curX * 60 * tile.d + fx;
+      const y = -curY * 40 * tile.d + fy - sp * window.innerHeight * (.25 + tile.d * .7);
+      tile.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
     }
-  );
-
-  revealElements.forEach((element) => {
-    revealObserver.observe(element);
-  });
-
+  }
+  requestAnimationFrame(floatFrame);
 }
 
-
-/* =========================
-   LANDING VIDEO PARALLAX
-========================= */
-
-const landing = document.querySelector(".landing");
-
-if(landing && heroVideo){
-
-  window.addEventListener("scroll", () => {
-    const rect = landing.getBoundingClientRect();
-    const progress = Math.min(Math.max(-rect.top / rect.height, 0), 1);
-
-    heroVideo.style.transform = `
-      translate(-50%, -50%)
-      translateY(${progress * 2.5}rem)
-      scale(${1 - progress * 0.04})
-    `;
-  });
-
+function showFloat() {          // called by the ribbon (5) when it has passed
+  reel.classList.add("is-floating");
+  if (!reduceMotion) { floatOn = true; requestAnimationFrame(floatFrame); }
 }
+new IntersectionObserver(([en]) => {
+  if (!reel.classList.contains("is-floating") || reduceMotion) return;
+  floatOn = en.isIntersecting;
+}).observe(reel);
+
+let lastMobile = window.innerWidth < 700;
+window.addEventListener("resize", () => {
+  const m = window.innerWidth < 700;
+  if (m !== lastMobile) { lastMobile = m; buildFloat(); }
+});
+
+/* ---------------------------------------------------------
+   5c. FULL-WIDTH TEXT
+   Every element with data-fit is scaled so it fills the
+   width of its section exactly (Contact section).
+   --------------------------------------------------------- */
+function fitText() {
+  document.querySelectorAll("[data-fit]").forEach(el => {
+    const box = el.parentElement.closest("section") || el.parentElement;
+    const cs = getComputedStyle(box);
+    const target = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    el.style.fontSize = "100px";
+    el.style.fontSize = (100 * target / el.scrollWidth).toFixed(2) + "px";
+  });
+}
+fitText();
+document.fonts && document.fonts.ready.then(fitText);
+window.addEventListener("resize", fitText);
+
+/* ---------------------------------------------------------
+   6. GO
+   --------------------------------------------------------- */
+renderWorks();
