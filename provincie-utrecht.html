@@ -61,13 +61,21 @@
     </section>
 
     <div class="p-cover"><div class="p-cover-inner">
-      <img src="img/provincie/cover.jpg" alt="Waar Stem Jij Voor?">
+      <div class="p-crop-img" role="img" aria-label="Waar Stem Jij Voor? — top of the election page" style="--src:url(img/provincie/desktop-full.jpg); --h:8859; --y:0; --ch:900;"></div>
     </div></div>
 
     <!-- ============ CASE ============ -->
     <article class="p-body">
       <section class="p-section reveal">
-        <h2 class="p-h"><span>(01)</span>Assignment</h2>
+        <h2 class="p-h"><span>(01)</span>The Client</h2>
+        <div class="p-text">
+          <div class="p-client"><img src="img/brands/provincie-utrecht.png" alt="Provincie Utrecht" width="397" height="51"></div>
+          <p>Provincie Utrecht is the regional government of the province of Utrecht. It sits between the municipalities and the national government, and makes choices that reach further than one town: housing, public transport, roads, nature, energy, work and culture. Its 49 members of the Provinciale Staten set the course and check the provincial executive.</p>
+          <p>Those members are chosen in the Provinciale Statenverkiezingen, but many people don’t know what the province does, and fewer people vote than in national elections. The campaign ‘Waar stem jij voor?’ wants to change that: show people, and young first-time voters in particular, that the province makes choices about their own neighbourhood, and get them to vote on 17 March 2027.</p>
+        </div>
+      </section>
+      <section class="p-section reveal">
+        <h2 class="p-h"><span>(02)</span>Assignment</h2>
         <div class="p-text">
           <p>The goal: get more people in the province of Utrecht to vote in the Provinciale Statenverkiezingen on 17 March 2027.</p>
           <p>The landing page brings everything together in one place: why your vote matters, how voting works, where you can vote, which parties take part and which voting aids help you choose. I designed the first wireframe for this page, with a clear ‘Doe de Stemwijzer’ button that stays in view while you scroll.</p>
@@ -78,66 +86,75 @@
           <div class="p-bar"><i></i><i></i><i></i><span>provincie-utrecht.nl / verkiezingen</span></div>
           <div class="p-scroll" tabindex="0" aria-label="Scroll through the full page"><img src="img/provincie/desktop-full.jpg" alt="Waar Stem Jij Voor? — Assignment — full page" loading="lazy"></div>
         </div>
-        <figcaption>The full wireframe. Scroll inside the frame. All photos and videos are placeholders.</figcaption>
+        <figcaption>The full wireframe (version 2). Scroll inside the frame. All photos and videos are placeholders.</figcaption>
       </figure>
       <section class="p-section reveal">
-        <h2 class="p-h"><span>(02)</span>Goals</h2>
+        <h2 class="p-h"><span>(03)</span>Goals</h2>
         <div class="p-text">
           <p>The campaign has clear targets. Online: 200,000 unique views of the election page, 300,000 visits to the election pages and 500,000 completed voting aids, of which 100,000 via kiesjouwutrecht.nl.</p>
           <p>The focus is on young people and accessibility: 30% of all campaign outings speak to first-time voters (18 to 24), and all communication is written at B1 language level. That is why the page leads with short, plain sentences and one clear action: do the Stemwijzer.</p>
         </div>
       </section>
       <section class="p-section reveal">
-        <h2 class="p-h"><span>(03)</span>Campaign</h2>
+        <h2 class="p-h"><span>(04)</span>Campaign</h2>
         <div class="p-text">
           <p>The page is part of the wider campaign ‘Waar stem jij voor?’. One of the campaign ideas, ‘De wapperende vlaggenzee’, puts voting booths in public space where people write their personal wish on a flag in one of seven colours, one per theme, and hang it on a flag line.</p>
           <p>The same seven themes return on the page, so people who meet the campaign on the street find their topic straight away online.</p>
         </div>
       </section>
       <section class="p-section reveal">
-        <h2 class="p-h"><span>(04)</span>Starting Point</h2>
+        <h2 class="p-h"><span>(05)</span>Starting Point</h2>
         <div class="p-text">
           <p>The content and its order came from the provincie&#x27;s content brief. The design notes in that document were instructions for me, not text for the page, so they stayed off the page.</p>
           <p>Where information or technology was still missing, such as the iFrames, the event agenda and the party texts, I used clearly marked placeholders instead of inventing content. All photos and videos in the wireframe are placeholders too.</p>
         </div>
       </section>
       <section class="p-section reveal">
-        <h2 class="p-h"><span>(05)</span>Fitting The Existing Site</h2>
+        <h2 class="p-h"><span>(06)</span>Fitting The Existing Site</h2>
         <div class="p-text">
           <p>This is not a free design: the page had to fit the fixed page structure of provincie-utrecht.nl, on desktop. I studied the provincie&#x27;s component examples page and measured its rules: red only as an accent, a 732 px text column with a 330 px ‘Op deze pagina’ menu on the right, News Gothic for headings and Inter for web text, thin lines and square buttons with a red outline.</p>
           <p>Every block on the page uses an existing component from that library: video with description, accordion, event list, link list and media list. That keeps the page familiar for visitors and easy to build in the CMS.</p>
         </div>
       </section>
       <figure class="p-figure p-figure--mock reveal">
-        <img src="img/provincie/components.jpg" alt="Waar Stem Jij Voor? — Fitting The Existing Site" loading="lazy">
-        <figcaption>Existing site components: the ‘Op deze pagina’ menu with the Stemwijzer button, accordions, event list and polling station map.</figcaption>
+        <div class="p-crop-img" role="img" aria-label="The seven themes as an accordion" style="--src:url(img/provincie/desktop-full.jpg); --h:8859; --y:1492; --ch:1418;"></div>
+        <figcaption>Every block is an existing site component. Here: the seven themes as an accordion, with ‘Wonen’ opened.</figcaption>
       </figure>
       <section class="p-section reveal">
-        <h2 class="p-h"><span>(06)</span>Structure &amp; Interaction</h2>
+        <h2 class="p-h"><span>(07)</span>Structure &amp; Interaction</h2>
         <div class="p-text">
           <p>A wide header photo opens the page. Next to the content, the ‘Op deze pagina’ menu lists every section. Below it sits the ‘Doe de Stemwijzer’ button: transparent with a red outline, like the other buttons on the site. Menu and button stay in view together while you scroll.</p>
           <p>The seven themes and the frequently asked questions are accordions, so the page stays easy to scan, also for people who only want one answer.</p>
+          <p>In the second version I added more voices for young people: a block for Young Voice, the voting aid for young people, a personal quote with a line, and an explainer video in which Steffie shows step by step how voting works, right below the polling station map.</p>
         </div>
       </section>
       <figure class="p-figure p-figure--mock reveal">
-        <img src="img/provincie/sticky.jpg" alt="Waar Stem Jij Voor? — Structure &amp; Interaction" loading="lazy">
-        <figcaption>While you scroll, the ‘Op deze pagina’ menu and the ‘Doe de Stemwijzer’ button stay in view.</figcaption>
+        <div class="p-crop-img" role="img" aria-label="Intro with the ‘Op deze pagina’ menu and the Stemwijzer button" style="--src:url(img/provincie/desktop-full.jpg); --h:8859; --y:526; --ch:850;"></div>
+        <figcaption>The ‘Op deze pagina’ menu with the ‘Doe de Stemwijzer’ button below it. Both stay in view while you scroll.</figcaption>
+      </figure>
+      <figure class="p-figure p-figure--mock reveal">
+        <div class="p-crop-img" role="img" aria-label="Young Voice block and quote" style="--src:url(img/provincie/desktop-full.jpg); --h:8859; --y:2910; --ch:580;"></div>
+        <figcaption>New in v2: Young Voice, the voting aid for young people, followed by a personal quote.</figcaption>
+      </figure>
+      <figure class="p-figure p-figure--mock reveal">
+        <div class="p-crop-img" role="img" aria-label="Polling station map and Steffie explainer video" style="--src:url(img/provincie/desktop-full.jpg); --h:8859; --y:3828; --ch:1316;"></div>
+        <figcaption>Find your polling station by postcode, then watch Steffie explain voting step by step. Map and video are placeholders.</figcaption>
       </figure>
       <section class="p-section reveal">
-        <h2 class="p-h"><span>(07)</span>Three Phases</h2>
+        <h2 class="p-h"><span>(08)</span>Three Phases</h2>
         <div class="p-text">
           <p>The page changes during the campaign, so the wireframe has a switch for three moments. At launch on 1 February the parties are still hidden. After candidate registration the section ‘Deze partijen doen mee’ appears. On election night the results move to the top of the page.</p>
         </div>
       </section>
       <figure class="p-figure p-figure--mock reveal">
-        <img src="img/provincie/phases.jpg" alt="Waar Stem Jij Voor? — Three Phases" loading="lazy">
-        <figcaption>One wireframe, three moments: launch, after candidate registration, and election night.</figcaption>
+        <div class="p-crop-img" role="img" aria-label="The section ‘Deze partijen doen mee’" style="--src:url(img/provincie/desktop-full.jpg); --h:8859; --y:5861; --ch:660;"></div>
+        <figcaption>‘Deze partijen doen mee’ only appears after candidate registration. Party texts are placeholders until then.</figcaption>
       </figure>
       <section class="p-section reveal">
-        <h2 class="p-h"><span>(08)</span>Handover</h2>
+        <h2 class="p-h"><span>(09)</span>Handover</h2>
         <div class="p-text">
           <p>Next to the wireframe I listed the open points from the brief, so the team could see what was still needed: the Young Voice assets, the Stemwijzer link and statements (under embargo until 10 February), the iFrames and cookies, the event agenda, the party texts and the choice for a results tool.</p>
-          <p>I built the wireframe in an AI-assisted design canvas. I steered it with the brief, the provincie&#x27;s component library and the measured style rules, and checked the result against the live site in several rounds.</p>
+          <p>I checked the wireframe against the brief, the component library and the live site in several rounds, so the page can be built in the CMS without surprises.</p>
         </div>
       </section>
     </article>

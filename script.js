@@ -16,7 +16,8 @@ const PROJECTS = [
     title: "Waar Stem Jij Voor?",
     tags: "Provincie Utrecht, Everybody Likes Penguins, UX Wireframe",
     url: "provincie-utrecht.html",
-    image: "img/provincie/thumb.jpg",
+    image: "img/provincie/tile.jpg",
+    mockup: "desktop", screen: "img/provincie/desktop-screen.jpg", url2: "provincie-utrecht.nl",
     tint: "#EC0000", ink: "#fff"
   },
   {
@@ -28,9 +29,10 @@ const PROJECTS = [
   },
   {
     title: "Holy Moly",
-    tags: "Case Page, Web Design, UI",
+    tags: "Everybody Likes Penguins, Web Design, UI",
     url: "holy-moly.html",
-    image: "img/holymoly/thumb.jpg",
+    image: "img/holymoly/tile.jpg",
+    mockup: "phone", screen: "img/holymoly/phone-screen.jpg",
     tint: "#2851EB", ink: "#E1F66B"
   },
   {
@@ -38,6 +40,7 @@ const PROJECTS = [
     tags: "Visual Interface, Dashboard UI",
     url: "themorningbrew.html",
     image: "img/work/themorningbrew.png",
+    mockup: "desktop", screen: "img/work/themorningbrew.png", url2: "themorningbrew.coffee", bg: "#C9B79C",
     tint: "#F6F3EC", ink: "#000"
   },
   {
@@ -45,6 +48,7 @@ const PROJECTS = [
     tags: "Visual Storytelling, Typography",
     url: "parasite.html",
     image: "img/work/parasite-project.jpeg",
+    mockup: "desktop", screen: "img/work/parasite-project.jpeg", url2: "living-above-surviving-below", bg: "#1B1B1B",
     tint: "#000", ink: "#F6F3EC"
   },
   {
@@ -52,6 +56,7 @@ const PROJECTS = [
     tags: "Blender, 3D, Lighting",
     url: "poolhouse.html",
     image: "img/work/poolhouse2.png",
+    mockup: "blender", screen: "img/work/poolhouse2.png", file: "poolhouse_arcade.blend",
     tint: "#2B3EF7", ink: "#fff"
   },
   {
@@ -66,6 +71,7 @@ const PROJECTS = [
     tags: "Typography, Visual Interface, Figma",
     url: "aino.html",
     image: "img/work/aino.png",
+    mockup: "onepager", screens: ["img/work/aino-1.png", "img/work/aino-2.png", "img/work/aino-3.png"], bg: "#EFE7DA",
     tint: "#C4001C", ink: "#F6F3EC"
   },
   {
@@ -82,21 +88,53 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 /* ---------------------------------------------------------
    2. HELPERS
    --------------------------------------------------------- */
-function makeMedia(p, i) {
+function makeMedia(p, i, mock = false) {
   const wrap = document.createElement("div");
   wrap.className = "media";
   wrap.style.setProperty("--tint", p.tint || "#ddd");
   wrap.style.setProperty("--ink", p.ink || "#111");
-  wrap.innerHTML = `
-    <img src="${p.image}" alt="${p.title}" loading="lazy" draggable="false">
+  const fallback = `
     <div class="fallback">
       <span class="fallback-meta">${String(i + 1).padStart(2, "0")} — IV</span>
       <span class="fallback-title">${p.title}</span>
       <span class="fallback-meta">${p.tags}</span>
     </div>`;
-  const img = wrap.querySelector("img");
-  img.addEventListener("error", () => wrap.classList.add("no-img"));
+  wrap.innerHTML = (mock && p.mockup ? mockup(p) : `<img src="${p.image}" alt="${p.title}" loading="lazy" draggable="false">`) + fallback;
+  if (mock && p.mockup) {
+    wrap.classList.add("media--mock", "mock-" + p.mockup);
+    if (p.bg) wrap.style.setProperty("--tint", p.bg);
+  }
+  wrap.querySelectorAll("img").forEach(img =>
+    img.addEventListener("error", () => wrap.classList.add("no-img")));
   return wrap;
+}
+
+/* mockup frames around the project images (Work section only) */
+function mockup(p) {
+  const img = (src, alt = p.title) => `<img src="${src}" alt="${alt}" loading="lazy" draggable="false">`;
+  const bar = `<div class="mk-bar"><i></i><i></i><i></i><span>${p.url2 || ""}</span></div>`;
+  switch (p.mockup) {
+    case "desktop":
+      return `<div class="mk mk-desk">${bar}<div class="mk-screen">${img(p.screen)}</div></div>`;
+    case "phone":
+      return `<div class="mk mk-phone"><div class="mk-screen"><span class="mk-island"></span>${img(p.screen)}</div></div>`;
+    case "onepager":
+      return `<div class="mk mk-pages">${p.screens.map((s, n) =>
+        `<div class="mk-page mk-page--${n + 1}"><div class="mk-screen">${img(s, `${p.title} — part ${n + 1}`)}</div></div>`).join("")}</div>`;
+    case "blender":
+      return `<div class="mk mk-blend">
+        <div class="mk-top"><b>${p.file || "scene.blend"}</b><span class="is-on">Layout</span><span>Shading</span><span>Rendering</span><span class="hide-mk">Compositing</span></div>
+        <div class="mk-body">
+          <div class="mk-tools"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mk-screen">${img(p.screen)}
+            <span class="mk-gizmo"><b class="x">X</b><b class="y">Y</b><b class="z">Z</b></span>
+            <span class="mk-mode">Viewport Shading · Rendered</span>
+          </div>
+        </div>
+        <div class="mk-time"><span></span></div>
+      </div>`;
+  }
+  return img(p.image);
 }
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -121,7 +159,7 @@ function renderWorks() {
     a.href = p.url;
     a.className = "work-item reveal";
     a.dataset.index = i;
-    a.appendChild(makeMedia(p, i));
+    a.appendChild(makeMedia(p, i, true));
     const info = document.createElement("div");
     info.className = "work-info";
     info.innerHTML = `
@@ -161,7 +199,7 @@ worksEl.addEventListener("mousemove", e => {
     preview.dataset.index = item.dataset.index;
     preview.innerHTML = "";
     const i = +item.dataset.index;
-    preview.appendChild(makeMedia(PROJECTS[i], i));
+    preview.appendChild(makeMedia(PROJECTS[i], i, true));
   }
   preview.classList.add("is-on");
   if (!previewLoop) {
@@ -348,11 +386,11 @@ const FLOAT_TILES = [
   [6, "img/work/freethemap.png",               50,  9, 5.5, .3 ],
   [8, "img/vormgeving/dekstop.png",            60, 25, 8,   .85],
   [4, "img/parasite/parasite-3.png",           74, 12, 7,   .5 ],
-  [0, "img/provincie/thumb.jpg",               86, 30, 9,   .65],
+  [0, "img/provincie/tile.jpg",               86, 30, 9,   .65],
   [5, "img/work/poolhouse2.png",               91,  8, 5,   .3 ],
   [7, "img/work/aino.png",                      6, 47, 5,   .7 ],
   [1, "img/schneider/slide-1.jpg",                81, 50, 6,   .95],
-  [2, "img/holymoly/thumb.jpg",               44, 33, 4.5, .5 ]
+  [2, "img/holymoly/tile.jpg",               44, 33, 6.5, .5 ]
 ];
 /* phones: fewer, bigger */
 const FLOAT_TILES_MOBILE = [
@@ -361,9 +399,9 @@ const FLOAT_TILES_MOBILE = [
   [5, "img/work/poolhouse1.png",         34, 30, 22, .9],
   [6, "img/work/freethemap.png",         72, 36, 22, .7],
   [7, "img/work/aino-2.png",              6, 42, 20, .8],
-  [2, "img/holymoly/thumb.jpg",         40, 50, 18, .6],
+  [2, "img/holymoly/tile.jpg",         40, 50, 18, .6],
   [1, "img/schneider/thumb.jpg",        10, 24, 16, .45],
-  [0, "img/provincie/thumb.jpg",         68, 22, 16, .55]
+  [0, "img/provincie/tile.jpg",         68, 22, 16, .55]
 ];
 
 const floatLayer = document.createElement("div");
@@ -452,6 +490,44 @@ function fitText() {
 fitText();
 document.fonts && document.fonts.ready.then(fitText);
 window.addEventListener("resize", fitText);
+
+/* ---------------------------------------------------------
+   5d. BRANDS SLIDER
+   The logo list is doubled so the loop is seamless. A logo
+   file that can't be found shows the brand name instead.
+   --------------------------------------------------------- */
+const brandTrack = document.getElementById("brandTrack");
+if (brandTrack) {
+  brandTrack.querySelectorAll(".brand img").forEach(img => {
+    const fail = () => img.closest(".brand").classList.add("no-logo");
+    img.addEventListener("error", fail);
+    if (img.complete && !img.naturalWidth) fail();
+  });
+  // copy the logos until the row is at least twice the screen wide
+  const originals = [...brandTrack.children];
+  const fill = () => {
+    brandTrack.querySelectorAll("[data-clone]").forEach(c => c.remove());
+    let copies = Math.max(1, Math.ceil((window.innerWidth * 2) / Math.max(1, brandTrack.scrollWidth)));
+    for (let k = 0; k < copies * 2 - 1; k++) {
+      originals.forEach(li => {
+        const c = li.cloneNode(true);
+        c.dataset.clone = "";
+        c.setAttribute("aria-hidden", "true");
+        c.querySelector("img").addEventListener("error", () => c.classList.add("no-logo"));
+        brandTrack.appendChild(c);
+      });
+    }
+    // half of the track = one full set, so -50% loops perfectly
+    brandTrack.style.setProperty("--dur", (brandTrack.scrollWidth / 2 / 60).toFixed(1) + "s");
+  };
+  if (!reduceMotion) {
+    fill();
+    let lastW = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if (Math.abs(window.innerWidth - lastW) > 80) { lastW = window.innerWidth; fill(); }
+    });
+  }
+}
 
 /* ---------------------------------------------------------
    6. GO

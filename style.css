@@ -718,3 +718,225 @@ h1, h2, h3, p, figure { margin: 0; }
 .about-photo { aspect-ratio: auto; height: auto; max-height: none; background: none; }
 .about-photo img { width: 100%; height: auto; object-fit: contain; scale: none !important; translate: none !important; }
 @media (max-width: 600px) { .about-photo { max-height: none; } }
+
+/* ---------------- Brands slider ---------------- */
+.brands {
+  padding: 0 0 clamp(70px, 9vw, 130px);
+  overflow: hidden;
+}
+.brands-head {
+  display: grid;
+  grid-template-columns: 2fr 2fr;
+  align-items: end;
+  gap: 14px;
+  padding: 0 var(--pad);
+  margin-bottom: 14px;
+}
+.brands-title {
+  font-size: clamp(20px, 1.8vw, 28px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+.brands-title sup { font-size: .45em; font-weight: 500; margin-left: 2px; }
+.brands-sub { font-size: 13px; color: #6b6b6b; max-width: 340px; }
+
+.marquee {
+  border-top: 1px solid var(--black);
+  border-bottom: 1px solid var(--black);
+  overflow: hidden;
+  /* soft fade at both edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--dur, 30s) linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.brand {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(110px, 11vw, 160px);
+  padding: 0 clamp(36px, 5vw, 80px);
+  border-right: 1px solid var(--line);
+}
+.brand img {
+  display: block;
+  height: clamp(26px, 2.6vw, 40px);
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(.2);
+  opacity: .85;
+  transition: filter .4s, opacity .4s;
+}
+.brand--tall img { height: clamp(40px, 4vw, 62px); }
+.brand:hover img { filter: none; opacity: 1; }
+.brand-name {
+  display: none;
+  font-size: clamp(20px, 2vw, 32px);
+  font-weight: 900;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color .3s;
+}
+.brand.no-logo img { display: none; }
+.brand.no-logo .brand-name { display: block; }
+.brand.no-logo:hover .brand-name { color: var(--primary-orange); }
+
+@media (max-width: 900px) {
+  .brands-head { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+}
+.brand--wide img { max-width: 320px; height: clamp(28px, 2.6vw, 38px); }
+
+/* ---------------- Mockups (Work section) ----------------
+   Built in CSS around the project images, see mockup() in
+   script.js. Sizes use container units, so every frame fits
+   the square Grid/Feed cards and the wide Full view.        */
+.media--mock {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+}
+.media--mock .mk { position: relative; transition: transform 1.2s var(--ease); }
+.media--mock img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.work-item:hover .media--mock img { transform: none; }
+.work-item:hover .media--mock .mk { transform: translateY(-1.5%) scale(1.025); }
+.media--mock.no-img .mk { display: none; }
+.mk-screen { position: relative; overflow: hidden; background: #fff; }
+
+/* desktop: browser window */
+.mk-desk {
+  width: min(84cqw, 74cqh * 1.6);
+  border-radius: max(6px, 1.1cqw);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4cqh 8cqh -4cqh rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.06);
+}
+.mk-bar {
+  display: flex; align-items: center; gap: 1.1%;
+  height: max(14px, 4.6cqh);
+  padding: 0 2.4%;
+  background: #ececec;
+}
+.mk-bar i { width: 1.6%; aspect-ratio: 1; border-radius: 50%; background: #cfcfcf; }
+.mk-bar i:nth-child(1) { background: #ff5f57; } .mk-bar i:nth-child(2) { background: #febc2e; } .mk-bar i:nth-child(3) { background: #28c840; }
+.mk-bar span {
+  margin-left: 3%; flex: 1; height: 58%;
+  border-radius: 4px; background: #fff;
+  font-size: clamp(6px, 1.4cqw, 11px); color: #888;
+  display: flex; align-items: center; padding-left: 2%;
+  white-space: nowrap; overflow: hidden;
+}
+.mk-desk .mk-screen { aspect-ratio: 16 / 10; }
+
+/* phone */
+.mk-phone {
+  height: 86cqh;
+  aspect-ratio: 9 / 19.5;
+  max-width: 70cqw;
+  padding: 1.6cqh;
+  border-radius: 6.5cqh;
+  background: #111;
+  box-shadow: 0 5cqh 9cqh -4cqh rgba(0,0,0,.6), inset 0 0 0 2px #333;
+  transform: rotate(-4deg);
+}
+.work-item:hover .mk-phone { transform: rotate(-2deg) translateY(-1.5%) scale(1.03); }
+.mk-phone .mk-screen { height: 100%; border-radius: 5cqh; }
+.mk-island {
+  position: absolute; z-index: 2;
+  top: 1.6%; left: 50%; translate: -50% 0;
+  width: 30%; height: 3.4%;
+  border-radius: 99px; background: #111;
+}
+
+/* one-pager: three long page parts fanned out */
+.mk-pages { width: 100%; height: 100%; }
+.mk-page {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: min(27cqw, 68cqh * .558);
+  aspect-ratio: 736 / 1318;
+  padding: .7cqh;
+  background: #fff;
+  border-radius: 1.2cqh;
+  box-shadow: 0 3cqh 7cqh -3cqh rgba(0,0,0,.45);
+  transition: transform 1.2s var(--ease);
+}
+.mk-page .mk-screen { height: 100%; border-radius: .8cqh; }
+.mk-page--1 { transform: translate(-138%, -47%) rotate(-6deg); z-index: 1; }
+.mk-page--2 { transform: translate(-50%, -54%); z-index: 3; }
+.mk-page--3 { transform: translate(38%, -47%) rotate(6deg); z-index: 2; }
+.work-item:hover .mk-pages { transform: none; }
+.work-item:hover .mk-page--1 { transform: translate(-150%, -49%) rotate(-8deg); }
+.work-item:hover .mk-page--2 { transform: translate(-50%, -57%) scale(1.03); }
+.work-item:hover .mk-page--3 { transform: translate(50%, -49%) rotate(8deg); }
+
+/* 3D: a Blender window around the render */
+.mk-blend {
+  width: min(88cqw, 76cqh * 1.55);
+  background: #1d1d1d;
+  border-radius: max(6px, 1cqw);
+  overflow: hidden;
+  font-size: clamp(6px, 1.35cqw, 11px);
+  color: #bdbdbd;
+  box-shadow: 0 4cqh 8cqh -4cqh rgba(0,0,0,.6), 0 0 0 1px #000;
+}
+.mk-top {
+  display: flex; align-items: center; gap: 2.2%;
+  height: max(14px, 4.6cqh);
+  padding: 0 2.4%;
+  background: #2b2b2b;
+  white-space: nowrap; overflow: hidden;
+}
+.mk-top b { color: #e8e8e8; font-weight: 700; margin-right: 2%; }
+.mk-top b::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .5em; border-radius: 50%; background: #f5792a; vertical-align: -.05em; }
+.mk-top span { padding: .25em .7em; border-radius: 4px; }
+.mk-top span.is-on { background: #4772b3; color: #fff; }
+@container (max-width: 380px) { .hide-mk { display: none; } }
+.mk-body { display: flex; }
+.mk-tools {
+  display: flex; flex-direction: column; gap: 1.2cqh;
+  padding: 1.4cqh .8cqw;
+  background: #262626;
+}
+.mk-tools i { display: block; width: max(7px, 2.2cqw); aspect-ratio: 1; border-radius: 3px; background: #3d3d3d; }
+.mk-tools i:first-child { background: #4772b3; }
+.mk-blend .mk-screen { flex: 1; aspect-ratio: 16 / 9; background: #111; }
+.mk-blend .mk-screen img { object-position: center; }
+.mk-gizmo { position: absolute; top: 5%; right: 3%; width: 11%; aspect-ratio: 1; }
+.mk-gizmo b {
+  position: absolute; width: 32%; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: clamp(5px, 1cqw, 9px); font-weight: 800; color: #111;
+}
+.mk-gizmo .x { right: 0; top: 50%; background: #ff3352; }
+.mk-gizmo .y { left: 34%; top: 0; background: #8bdc00; }
+.mk-gizmo .z { left: 8%; bottom: 0; background: #2890ff; }
+.mk-mode {
+  position: absolute; left: 2.5%; top: 4%;
+  padding: .3em .7em; border-radius: 4px;
+  background: rgba(0,0,0,.45); color: #ddd;
+  white-space: nowrap;
+}
+.mk-time {
+  height: max(10px, 3.2cqh);
+  background: #262626;
+  border-top: 1px solid #111;
+  position: relative;
+}
+.mk-time span { position: absolute; left: 38%; top: 0; bottom: 0; width: 2px; background: #4772b3; }
+
+/* hover preview (List view) is small: keep frames simple */
+.hover-preview .mk-mode, .hover-preview .mk-gizmo { display: none; }

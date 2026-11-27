@@ -313,3 +313,45 @@
 .p-carousel figcaption { padding: 0 var(--pad); }
 .p-next .section-title { font-size: clamp(16px, 1.6vw, 22px); letter-spacing: -.02em; color: var(--primary-orange); margin-bottom: 10px; }
 .p-quote .section-title { font-size: clamp(16px, 1.6vw, 22px); letter-spacing: -.02em; color: var(--black); margin-bottom: 18px; }
+
+/* ---------- crop: shows one part of a full-page export ----------
+   One export, several views. Set on the element:
+   --src: url(...)   the full-page image
+   --h:   height of the whole frame in Figma (px)
+   --y:   top of the part you want to show (px, from Figma)
+   --ch:  height of that part (px)
+   Width is always the 1440 px frame width.               */
+.p-crop-img {
+  width: 100%;
+  aspect-ratio: 1440 / var(--ch);
+  background-image: var(--src);
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  background-position: 0 calc(var(--y) / (var(--h) - var(--ch)) * 100%);
+  background-color: #e8e4da;
+}
+.p-cover .p-crop-img { background-color: #111; }
+
+/* ---------- tabs above a browser frame (Holy Moly versions) ---------- */
+.p-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.p-tab {
+  padding: 10px 16px;
+  border: 1px solid var(--black);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  transition: background .3s, color .3s;
+}
+.p-tab:hover { color: var(--primary-orange); border-color: var(--primary-orange); }
+.p-tab.is-active, .p-tab.is-active:hover { background: var(--black); color: var(--cream); border-color: var(--black); }
+.p-tab-note { margin-bottom: 14px; font-size: 14px; letter-spacing: -.01em; max-width: 60ch; }
+.p-browse--tabs .p-scroll img { transition: opacity .3s; }
+.p-browse--tabs .p-scroll.is-switching img { opacity: 0; }
+.p-client { margin-bottom: 1.2em; }
+.p-client img { width: min(300px, 70%); height: auto; }
