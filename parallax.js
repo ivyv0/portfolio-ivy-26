@@ -14,7 +14,7 @@
 (() => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const INNER = ".works .media img";   // portrait and project images are never zoomed or cropped   // project-page images are never zoomed or cropped
+  const INNER = ".works .media:not(.media--mock) img";   // portrait and project images are never zoomed or cropped   // project-page images are never zoomed or cropped
   const reel = document.getElementById("reel");
   let items = [];
 
