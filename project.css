@@ -370,3 +370,6 @@
 .p-facts dd { margin: 0; font-weight: 700; line-height: 1.3; }
 @media (max-width: 900px) { .p-facts { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .p-facts { grid-template-columns: 1fr; gap: 10px; } }
+
+/* meta-rij verwijderd: credit en live-knop onderaan naast de intro */
+.p-credit, .p-live { align-self: end; }
