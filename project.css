@@ -355,3 +355,18 @@
 .p-browse--tabs .p-scroll.is-switching img { opacity: 0; }
 .p-client { margin-bottom: 1.2em; }
 .p-client img { width: min(300px, 70%); height: auto; }
+
+/* ---------- at a glance: project facts under the intro ---------- */
+.p-facts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: clamp(28px, 4vw, 48px) 0 0;
+  font-size: 12px;
+}
+.p-facts div { border-top: 1px solid var(--black); padding-top: 10px; }
+.p-facts dt { color: #6b6b6b; margin-bottom: 4px; }
+.p-facts dd { margin: 0; font-weight: 700; line-height: 1.3; }
+@media (max-width: 900px) { .p-facts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .p-facts { grid-template-columns: 1fr; gap: 10px; } }
